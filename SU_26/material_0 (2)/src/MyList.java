@@ -103,6 +103,7 @@ public class MyList {
         /*You must keep statements pre-given in this function.
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
+
         insertPos(1, new Node(x));
         insertPos(2, new Node(y));
         insertPos(size() - 1, new Node(z));
@@ -117,6 +118,7 @@ public class MyList {
         Node p = head;
 
         for (int i = 0; i < pos - 1; i++) {
+            // while(pos > 1){ pos--;  ...
             p = p.next;
         }
 
@@ -151,9 +153,24 @@ public class MyList {
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
 
+        findFirstMax();
+
         //------------------------------------------------------------------------------------
         ftraverse(f);
         f.close();
+    }
+
+    void findFirstMax() {
+        Node max = head;
+        Node node = head;
+        while (node != null) {
+
+            if (node.info.state > max.info.state) {
+                max.info = node.info;
+            }
+            node = node.next;
+        }
+        max.info.size = 77;
     }
 
 //==================================================================
@@ -171,10 +188,63 @@ public class MyList {
         /*You must keep statements pre-given in this function.
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
+        
+        reversePosition2Node();
 
         //------------------------------------------------------------------------------------
         ftraverse(f);
         f.close();
+    }
+
+    void reversePosition2Node() {
+        Node node = head;
+        Node p = null, q = null;
+
+        // Tìm D và K
+        while (node != null) {
+            if (node.info.pond.charAt(0) == 'D') {
+                p = node;
+            }
+            if (node.info.pond.charAt(0) == 'K') {
+                q = node;
+            }
+            node = node.next;
+        }
+
+        if (p == null || q == null) {
+            return;
+        }
+
+        reverse(p, q);
+    }
+
+    void reverse(Node p, Node q) {
+        Node before = null;
+        Node curr = p;
+        Node after = q.next;
+
+        while (curr != after) {
+            Node next = curr.next;
+            curr.next = before;
+            before = curr;
+            curr = next;
+        }
+
+        if (p == head) {
+            head = before;
+        } else {
+            Node t = head;
+            while (t.next != p) {
+                t = t.next;
+            }
+            t.next = before;
+        }
+
+        p.next = after;
+
+        if (q == tail) {
+            tail = p;
+        }
     }
 
 }
