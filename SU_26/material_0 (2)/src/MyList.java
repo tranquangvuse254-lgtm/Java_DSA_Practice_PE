@@ -103,10 +103,36 @@ public class MyList {
         /*You must keep statements pre-given in this function.
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
+        insertPos(1, new Node(x));
+        insertPos(2, new Node(y));
+        insertPos(size() - 1, new Node(z));
 
         //------------------------------------------------------------------------------------
         ftraverse(f);
         f.close();
+    }
+
+    void insertPos(int pos, Node x) {
+
+        Node p = head;
+
+        for (int i = 0; i < pos - 1; i++) {
+            p = p.next;
+        }
+
+        Node q = new Node(x.info, p.next);
+        p.next = q;
+    }
+
+    int size() {
+        int count = 0;
+        Node node = head;
+
+        while (node != null) {
+            count++;
+            node = node.next;
+        }
+        return count;
     }
 
 //==================================================================
