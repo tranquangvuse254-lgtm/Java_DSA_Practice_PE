@@ -200,7 +200,6 @@ public class MyList {
         Node node = head;
         Node p = null, q = null;
 
-        // Tìm D và K
         while (node != null) {
             if (node.info.pond.charAt(0) == 'D') {
                 p = node;
@@ -229,22 +228,19 @@ public class MyList {
             before = curr;
             curr = next;
         }
-
         if (p == head) {
             head = before;
-        } else {
+        } 
+        else {
             Node t = head;
             while (t.next != p) {
                 t = t.next;
             }
             t.next = before;
         }
-
         p.next = after;
-
         if (q == tail) {
             tail = p;
         }
     }
-
 }
