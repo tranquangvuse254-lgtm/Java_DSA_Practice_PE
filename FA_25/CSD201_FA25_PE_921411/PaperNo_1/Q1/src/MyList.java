@@ -226,10 +226,55 @@ public class MyList {
         /*You must keep statements pre-given in this function.
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
+        reversePosition2Node();
 
         //------------------------------------------------------------------------------------
         ftraverse(f);
         f.close();
+    }
+
+    void reversePosition2Node() {
+        Node node = head;
+        Node q = null;
+
+        while (node != null) {
+            if (node.info.driver.charAt(0) == 'J') {
+                q = node;
+            }
+            node = node.next;
+        }
+
+        if (q == null) {
+            return;
+        }
+
+        reverse(head, q);
+    }
+
+    void reverse(Node p, Node q) {
+        Node before = null;
+        Node curr = p;
+        Node after = q.next;
+
+        while (curr != after) {
+            Node next = curr.next;
+            curr.next = before;
+            before = curr;
+            curr = next;
+        }
+        if (p == head) {
+            head = before;
+        } else {
+            Node t = head;
+            while (t.next != p) {
+                t = t.next;
+            }
+            t.next = before;
+        }
+        p.next = after;
+        if (q == tail) {
+            tail = p;
+        }
     }
 
 }

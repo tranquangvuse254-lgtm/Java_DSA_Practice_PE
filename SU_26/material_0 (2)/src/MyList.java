@@ -62,8 +62,7 @@ public class MyList {
 
         if (isEmpty()) {
             head = tail = new Node(carp);
-        }
-        else {
+        } else {
             Node node = new Node(carp);
             tail.next = node;
             tail = node;
@@ -188,7 +187,7 @@ public class MyList {
         /*You must keep statements pre-given in this function.
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
-        
+
         reversePosition2Node();
 
         //------------------------------------------------------------------------------------
@@ -230,8 +229,7 @@ public class MyList {
         }
         if (p == head) {
             head = before;
-        } 
-        else {
+        } else {
             Node t = head;
             while (t.next != p) {
                 t = t.next;
@@ -243,4 +241,5 @@ public class MyList {
             tail = p;
         }
     }
+
 }
