@@ -57,13 +57,13 @@ public class MyList {
         //You should write here appropriate statements to complete this function.
         if (xPond.charAt(0) == 'A') {
             return;
-
         }
         Carp carp = new Carp(xPond, xSize, xState);
 
         if (isEmpty()) {
             head = tail = new Node(carp);
-        } else {
+        }
+        else {
             Node node = new Node(carp);
             tail.next = node;
             tail = node;

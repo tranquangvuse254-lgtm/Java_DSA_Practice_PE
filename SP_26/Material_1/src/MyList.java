@@ -230,14 +230,16 @@ public class MyList {
         ftraverse(f);
         f.close();
     }
-    
-//    void swap(Node p, Node q) {
-//    if (p == null || q == null) return;
-//
-//    Cape temp = p.info;
-//    p.info = q.info;
-//    q.info = temp;
-//}
+
+    void swap(Node p, Node q) {
+        if (p == null || q == null) {
+            return;
+        }
+
+        Cape temp = p.info;
+        p.info = q.info;
+        q.info = temp;
+    }
 
     public Node getNode(int k) {
         int c = 0;
