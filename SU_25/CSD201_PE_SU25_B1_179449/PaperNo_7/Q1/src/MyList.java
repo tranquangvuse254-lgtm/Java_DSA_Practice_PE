@@ -69,7 +69,6 @@ public class MyList {
             tail = q;
         }
 
-
     }
 
     //You do not need to edit this function. Your task is to complete the addLast function above only.
@@ -106,9 +105,24 @@ public class MyList {
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
 
+        insertPos(2, new Node(x));
+        insertPos(5, new Node(y));
+        insertPos(6, new Node(z));
+
         //------------------------------------------------------------------------------------
         ftraverse(f);
         f.close();
+    }
+
+    void insertPos(int pos, Node x) {
+        Node p = head;
+        while (pos > 1) {
+            pos--;
+            p = p.next;
+        }
+
+        Node q = new Node(x.info, p.next);
+        p.next = q;
     }
 
 //==================================================================
@@ -127,9 +141,49 @@ public class MyList {
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
 
+        Node p = head;
+        while (p != null && p.info.place.charAt(0) != 'E') {
+            p = p.next;
+        }
+        deleteHaveCondition(p);
         //------------------------------------------------------------------------------------
         ftraverse(f);
         f.close();
+    }
+
+    // wing q < wing 2
+    void deleteHaveCondition(Node q) {
+
+        if (q == null) {
+            return;
+        }
+
+        Node pre = null;
+        Node p = head;
+        while (p != null) {
+            if (p.info.wing < q.info.wing) {
+
+                if (pre == null) {
+                    head = head.next;
+                    if (head == null) {
+                        tail = null;
+                        return;
+                    }
+
+                } else {
+                    pre.next = p.next;
+                }
+
+                if (p == tail) {
+                    tail = pre;
+                }
+                p = p.next;
+            } else {
+                pre = p;
+                p = p.next;
+            }
+        }
+
     }
 
 //==================================================================
@@ -148,9 +202,40 @@ public class MyList {
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
 
+        Node node = head;
+        Node p = null, q = null;
+
+        while (node != null) {
+            if (node.info.place.charAt(0) == 'E' && p == null) {
+                p = node;
+            }
+            if (node.info.place.charAt(0) == 'K' && q == null) {
+                q = node;
+            }
+            node = node.next;
+        }
+
+        if (p == null || q == null) {
+            return;
+        }
+
+        sortFromTo(p, q);
+
         //------------------------------------------------------------------------------------
         ftraverse(f);
         f.close();
+    }
+
+    void sortFromTo(Node p, Node q) {
+        for (Node i = p; i != q.next; i = i.next) {
+            for (Node j = i.next; j != q.next; j = j.next) {
+                if (i.info.wing > j.info.wing) {
+                    Canary temp = i.info;
+                    i.info = j.info;
+                    j.info = temp;
+                }
+            }
+        }
     }
 
 }
