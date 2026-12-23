@@ -43,6 +43,20 @@ public class MyList {
   void addLast(String xPlace, int xDepth, int xType) {
     //You should write here appropriate statements to complete this function.
 
+    if(xPlace.charAt(0) == 'B') {
+        return;
+    }
+    
+    Box box = new Box(xPlace, xDepth, xType);
+    
+    if(isEmpty()) {
+        head = tail = new Node(box);
+    }
+    else {
+        Node node = new Node(box);
+        tail.next = node;
+        tail = node;
+    }
 
 
    }
@@ -76,12 +90,31 @@ public class MyList {
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
 
-
-
+      insertPos(0, new Node(x));
+      insertPos(3, new Node(y));
+     
     //------------------------------------------------------------------------------------
      ftraverse(f);
      f.close();
     }  
+  
+  void insertPos(int pos, Node x) {
+       if (pos == 0) {
+        head = new Node(x.info, head);
+        return;
+    }
+       
+      Node p = head;
+      
+      while(pos > 1) {
+          pos--;
+          p = p.next;
+      }
+      
+      Node node = new Node(x.info, p.next);
+      p.next = node;
+      
+  }
 
 //==================================================================
   void f3() throws Exception {
