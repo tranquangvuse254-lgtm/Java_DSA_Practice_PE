@@ -130,12 +130,25 @@ public class MyList {
        Your task is to insert statements here, just after this comment,
        to complete the question in the exam paper.*/
 
+      findMax();
 
 
     //------------------------------------------------------------------------------------
     ftraverse(f);
     f.close();
    }
+  
+  void findMax() {
+      Node p = head;
+      Node max = head;
+      while(p != null) {
+          if(p.info.depth > max.info.depth) {
+              max = p;
+          }
+          p = p.next;
+      }
+      max.info.place = "XX";
+  }
 
 //==================================================================
   void f4() throws Exception {
